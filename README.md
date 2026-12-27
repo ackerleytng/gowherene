@@ -108,7 +108,12 @@ Push to master, render.com will pick it up from GitHub and deploy it.
 
 ### Deploying frontend
 
-Go to netlify, drag and drop `target/dist` to upload.
+Push to master, and the GitHub Actions workflow
+(`.github/workflows/deploy-frontend.yml`) will build and deploy `target/dist`
+to Netlify using the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` GitHub secrets.
+
+As a backup manual way, run `npm ci && make frontend`, then go to Netlify and
+drag and drop `target/dist` to upload.
 
 ## Backend environment variables
 
