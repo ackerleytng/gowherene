@@ -1,20 +1,22 @@
-#map {
-  height: 50vw;
-  width: 100%;
-}
-
 .space-out-top {
   margin-top: 2vh;
 }
 
+#recommendation-map {
+  isolation: isolate;
+}
+
 .recommendation-map-marker {
-  background: transparent !important;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
 }
 
-.modal {
-  z-index: 1100;
+.maplibregl-popup-content h4 {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
-#recommendation-map.leaflet-container {
-  touch-action: pan-y pinch-zoom;
+.maplibregl-popup-close-button {
+  padding: 2px 6px;
 }
