@@ -6,7 +6,7 @@
             [frontend.utils.scrolling :refer [scroll-to-id]]
             [frontend.utils.color :refer [build-color]]
             ["maplibre-gl" :as maplibregl]
-            [react]))
+            ["react" :as react]))
 
 (def liberty-style-url
   "https://tiles.openfreemap.org/styles/liberty")
@@ -207,6 +207,7 @@
       (.addLayer ml-map (clj->js layer) before-id))))
 
 (defn render-map [el]
+  (maplibregl/setWorkerUrl "maplibre-gl-worker.mjs")
   (let [^js ml-map (maplibregl/Map.
                     #js {:container el
                          :style liberty-style-url

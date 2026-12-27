@@ -1,0 +1,18 @@
+{:deps {:aliases [:frontend]}
+
+ :dev-http {9500 ["resources/public"
+                  "target/dist"
+                  "node_modules/maplibre-gl/dist"]}
+
+ :builds
+ {:app {:target :browser
+        :output-dir "target/dist/js"
+        :asset-path "/js"
+        :modules {:main {:init-fn frontend.core/init}}
+        :js-options {:js-provider :external
+                     :external-index "target/external.js"
+                     :external-index-format :esm}
+        :build-hooks [(shadow-hooks/bundle-external!)]
+        :dev {:closure-defines {frontend.config/parse-path "http://localhost:3000/parse/"}}
+        :release {:closure-defines {goog.DEBUG false}}
+        :devtools {:watch-dir "resources/public"}}}}

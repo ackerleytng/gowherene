@@ -1,4 +1,4 @@
-(ns ^:figwheel-always frontend.core
+(ns frontend.core
   (:require [reagent.dom.client :as rdomc]
             [re-frame.core :as re-frame]
             [day8.re-frame.http-fx]

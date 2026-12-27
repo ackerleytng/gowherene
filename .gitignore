@@ -8,9 +8,8 @@ pom.xml.asc
 *.class
 /.lein-*
 /.nrepl-port
-/figwheel_server.log
+/.shadow-cljs
 .DS_Store
 .cpcache
 /node_modules
 /out
-.rebel_readline_history

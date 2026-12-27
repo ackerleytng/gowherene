@@ -60,11 +60,13 @@ curl -X GET 'http://localhost:3000/parse/?url=http://thesmartlocal.com/read/rest
 user> (.stop server)
 ```
 
-### Starting the figwheel-main dev server (frontend)
+### Starting the shadow-cljs dev server (frontend)
 
-Do `C-c M-J` and when prompted, enter `figwheel-main`. When asked for build, enter `dev`
+Install npm dependencies first (`npm ci`), then do `C-c M-J` in Emacs and
+select `shadow` and build `app` (or run `npx shadow-cljs watch app` in a
+terminal).
 
-A browser tab should open, pointing to `http://localhost:9500`.
+Open `http://localhost:9500` in your browser.
 
 ## Production/deployment flow
 
