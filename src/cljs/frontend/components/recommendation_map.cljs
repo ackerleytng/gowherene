@@ -11,8 +11,12 @@
 (def liberty-style-url
   "https://tiles.openfreemap.org/styles/liberty")
 
+(def sg-mrt-data-url
+  "data/sg-mrt.geojson")
+
 (def custom-attributions
   #js ["<a href=\"https://maplibre.org/\" target=\"_blank\" rel=\"noopener noreferrer\">MapLibre</a>"
+       "MRT lines via <a href=\"https://github.com/cheeaun/sgraildata\" target=\"_blank\" rel=\"noopener noreferrer\">SG Rail Data</a>"
        "Geocoding via <a href=\"https://www.onemap.gov.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">OneMap</a> &copy; <a href=\"https://www.sla.gov.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Singapore Land Authority</a>"])
 
 (def singapore-bounds
@@ -97,6 +101,111 @@
         (seq to-remove)
         (.fitBounds ml-map singapore-bounds #js {:padding 24})))))
 
+(defn first-symbol-layer-id [^js ml-map]
+  (when-let [^js style (.getStyle ml-map)]
+    (when-let [layers (.-layers style)]
+      (some (fn [^js layer]
+              (when (= "symbol" (.-type layer))
+                (.-id layer)))
+            (array-seq layers)))))
+
+(defn add-mrt-layers! [^js ml-map]
+  (let [before-id (first-symbol-layer-id ml-map)]
+    (.addSource ml-map "sg-mrt" (clj->js {:type "geojson"
+                                          :data sg-mrt-data-url}))
+    (doseq [layer
+            [{:id "sg-lrt-lines-casing"
+              :type "line"
+              :source "sg-mrt"
+              :minzoom 11.5
+              :filter ["all"
+                       ["==" ["get" "kind"] "line"]
+                       ["==" ["get" "network"] "singapore-lrt"]]
+              :layout {:line-cap "round"
+                       :line-join "round"}
+              :paint {:line-color "#ffffff"
+                      :line-opacity 0.8
+                      :line-width ["interpolate" ["linear"] ["zoom"]
+                                   11.5 2
+                                   14 3.2
+                                   17 4.5]}}
+             {:id "sg-lrt-lines"
+              :type "line"
+              :source "sg-mrt"
+              :minzoom 11.5
+              :filter ["all"
+                       ["==" ["get" "kind"] "line"]
+                       ["==" ["get" "network"] "singapore-lrt"]]
+              :layout {:line-cap "round"
+                       :line-join "round"}
+              :paint {:line-color ["get" "color"]
+                      :line-opacity 0.75
+                      :line-width ["interpolate" ["linear"] ["zoom"]
+                                   11.5 1.2
+                                   14 2
+                                   17 3]}}
+             {:id "sg-mrt-lines-casing"
+              :type "line"
+              :source "sg-mrt"
+              :filter ["all"
+                       ["==" ["get" "kind"] "line"]
+                       ["==" ["get" "network"] "singapore-mrt"]]
+              :layout {:line-cap "round"
+                       :line-join "round"}
+              :paint {:line-color "#ffffff"
+                      :line-opacity 0.85
+                      :line-width ["interpolate" ["linear"] ["zoom"]
+                                   10 2.6
+                                   12 4.2
+                                   15 6.2
+                                   18 7.6]}}
+             {:id "sg-mrt-lines"
+              :type "line"
+              :source "sg-mrt"
+              :filter ["all"
+                       ["==" ["get" "kind"] "line"]
+                       ["==" ["get" "network"] "singapore-mrt"]]
+              :layout {:line-cap "round"
+                       :line-join "round"}
+              :paint {:line-color ["get" "color"]
+                      :line-opacity 0.85
+                      :line-width ["interpolate" ["linear"] ["zoom"]
+                                   10 1.6
+                                   12 2.6
+                                   15 4.2
+                                   18 5.5]}}
+             {:id "sg-lrt-stations"
+              :type "circle"
+              :source "sg-mrt"
+              :minzoom 12.5
+              :filter ["all"
+                       ["==" ["get" "kind"] "station"]
+                       ["==" ["get" "network"] "singapore-lrt"]]
+              :paint {:circle-color "#ffffff"
+                      :circle-stroke-color ["get" "color"]
+                      :circle-radius ["interpolate" ["linear"] ["zoom"]
+                                      12.5 1.8
+                                      15 3]
+                      :circle-stroke-width 1.2}}
+             {:id "sg-mrt-stations"
+              :type "circle"
+              :source "sg-mrt"
+              :minzoom 11
+              :filter ["all"
+                       ["==" ["get" "kind"] "station"]
+                       ["==" ["get" "network"] "singapore-mrt"]]
+              :paint {:circle-color "#ffffff"
+                      :circle-stroke-color ["get" "color"]
+                      :circle-radius ["interpolate" ["linear"] ["zoom"]
+                                      11 ["case" ["get" "interchange"] 2.6 1.8]
+                                      13 ["case" ["get" "interchange"] 4.2 3]
+                                      16 ["case" ["get" "interchange"] 5.5 4.5]]
+                      :circle-stroke-width ["interpolate" ["linear"] ["zoom"]
+                                            11 1.2
+                                            13 1.8
+                                            16 2.2]}}]]
+      (.addLayer ml-map (clj->js layer) before-id))))
+
 (defn render-map [el]
   (let [^js ml-map (maplibregl/Map.
                     #js {:container el
@@ -111,6 +220,7 @@
     (.addControl ml-map
                  (maplibregl/NavigationControl. #js {:showCompass false})
                  "top-left")
+    (.on ml-map "load" #(add-mrt-layers! ml-map))
     ml-map))
 
 (defn the-map [{:keys [recommendations]}]

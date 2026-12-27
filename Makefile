@@ -1,6 +1,6 @@
 all: backend frontend
 
-frontend: target/dist/js/main.js target/dist/css/style.css target/dist/img/gowherene.svg target/dist/img/spinner.svg target/dist/index.html
+frontend: target/dist/js/main.js target/dist/css/style.css target/dist/img/gowherene.svg target/dist/img/spinner.svg target/dist/data/sg-mrt.geojson target/dist/index.html
 
 target/dist/js/main.js:
 	clojure -M:frontend
