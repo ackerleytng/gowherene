@@ -119,7 +119,7 @@
     :http-xhrio {:method          :get
                  :uri             config/parse-path
                  :params          {:url url}
-                 :timeout         15000
+                 :timeout         90000
                  :response-format (ajax/json-response-format {:keywords? true})
                  :on-success      [::parse-success url]
                  :on-failure      [::parse-failure url]}}))
