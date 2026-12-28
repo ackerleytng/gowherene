@@ -1,6 +1,7 @@
 (ns gowherene.reader.geocoding
   (:require [clojure.java.io :as io]
             [clojure.string :as str]
+            [clojure.tools.logging :as log]
             [clj-http.client :as client]
             [environ.core :refer [env]]
             [clojure.data.json :as json]))
@@ -15,7 +16,7 @@
 
 (defonce onemap-api-token
   (when-let [token (read-token "/run/secrets/onemap-api-token" :onemap-api-token)]
-    (println "Loaded OneMap API token")
+    (log/info "Loaded OneMap API token")
     token))
 
 (defn- raw-geocode-onemap
@@ -37,8 +38,7 @@
   (let [{error :error
          {:keys [found results]} :data} (raw-geocode-onemap address)]
     (when error
-      (binding [*out* *err*]
-        (println error)))
+      (log/error error))
     (when (and found (pos? found))
       (let [result (get results 0)]
         {:lat (Float/parseFloat (:LATITUDE result))

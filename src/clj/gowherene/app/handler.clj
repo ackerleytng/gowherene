@@ -1,5 +1,6 @@
 (ns gowherene.app.handler
   (:require [clojure.string :as string]
+            [clojure.tools.logging :as log]
             [gowherene.reader.core :as reader]
             [gowherene.reader.client :as client]
             [clojure.data.json :as json]
@@ -38,6 +39,7 @@
       (try
         {:error nil :data (reader/process data)}
         (catch Exception e
+          (log/error e "Error while reading requested page")
           {:error (str "Error while reading requested page: (" (.getMessage e) ")")
            :data nil}))))
 
