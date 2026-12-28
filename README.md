@@ -139,4 +139,4 @@ For development, I use a `.lein-env` file in the project directory, which looks 
 
 ## License
 
-Copyright © 2022 ackerleytng
+Copyright © 2026 ackerleytng
