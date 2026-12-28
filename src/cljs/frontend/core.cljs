@@ -5,6 +5,7 @@
             [frontend.events :as events]
             [frontend.views :as views]
             [frontend.config :as config]
+            [frontend.query :as query]
             [goog.events :as gevents])
   (:import [goog History]
            [goog.history Html5History EventType]
@@ -43,8 +44,14 @@
   (re-frame/dispatch [::events/replace-from-addr-bar])
   (rdomc/render @root [views/app]))
 
+(defn warm-up-backend! []
+  (when (empty? (query/addr-bar-urls))
+    (-> ^js (js/fetch config/health-path)
+        (.catch (fn [_] nil)))))
+
 (defn ^:export init []
   (re-frame/dispatch-sync [::events/initialize-db])
   (hook-browser-navigation!)
   (dev-setup)
+  (warm-up-backend!)
   (mount-root))

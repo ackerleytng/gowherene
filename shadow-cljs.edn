@@ -13,6 +13,6 @@
                      :external-index "target/external.js"
                      :external-index-format :esm}
         :build-hooks [(shadow-hooks/bundle-external!)]
-        :dev {:closure-defines {frontend.config/parse-path "http://localhost:3000/parse/"}}
+        :dev {:closure-defines {frontend.config/api-base "http://localhost:3000"}}
         :release {:closure-defines {goog.DEBUG false}}
         :devtools {:watch-dir "resources/public"}}}}

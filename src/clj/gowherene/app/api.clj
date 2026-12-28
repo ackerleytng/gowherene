@@ -6,6 +6,7 @@
             [gowherene.app.handler :refer [handle]]))
 
 (defroutes api-routes
+  (GET "/health" [] {:status 200 :body {:status "ok"}})
   (GET "/parse/" request handle)
   (route/not-found "Not Found"))
 
