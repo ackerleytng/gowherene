@@ -11,7 +11,6 @@ Some carefully-tested recommendations pages are
 
 + http://thesmartlocal.com/read/restaurants-with-no-gst
 + http://thesmartlocal.com/read/singapore-cafes-with-no-gst
-+ https://sethlui.com/best-burgers-singapore/
 + https://www.sassymamasg.com/the-ultimate-guide-to-local-breakfast-in-singapore/
 + https://www.misstamchiak.com/local-breakfast-east-singapore/
 
