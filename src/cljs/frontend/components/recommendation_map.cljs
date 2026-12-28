@@ -4,7 +4,6 @@
             [re-frame.core :as re-frame]
             [frontend.subs :as subs]
             [frontend.utils.scrolling :refer [scroll-to-id]]
-            [frontend.utils.color :refer [build-color]]
             ["maplibre-gl" :as maplibregl]
             ["react" :as react]))
 
@@ -248,9 +247,8 @@
      #js [recommendations])
     [:div#recommendation-map {:ref map-el-ref :style #js {:height "100vh"}}]))
 
-(defn add-color [url recommendations]
-  (let [color (build-color url)]
-    (map #(assoc % :color color) recommendations)))
+(defn add-color [color recommendations]
+  (map #(assoc % :color color) recommendations))
 
 (defn add-offset [latlng url]
   (let [offset (/ (mod (hash url) 250) 1000000)
@@ -264,16 +262,17 @@
   (map #(update % :latlng add-offset url) recommendations))
 
 (defn build-recommendations
-  "Given results, add color for each of the results"
-  [results]
+  "Given results and url->color map, add color for each of the results"
+  [results url-colors]
   (->> results
        (map (fn [[k v]] (->> v
-                             (add-color k)
+                             (add-color (get url-colors k))
                              (add-offset-to-recommendations k))))
        (apply concat)))
 
 (defn recommendation-map []
   (let [results @(re-frame/subscribe [::subs/results])
-        recommendations (build-recommendations results)]
+        url-colors @(re-frame/subscribe [::subs/url-colors])
+        recommendations (build-recommendations results url-colors)]
     [:div.container.is-widescreen.space-out-top
      [:f> the-map {:recommendations recommendations}]]))

@@ -53,3 +53,8 @@
  ::url-list
  (fn [db _]
    (keys (:results db))))
+
+(re-frame/reg-sub
+ ::url-colors
+ (fn [db _]
+   (:url-colors db)))

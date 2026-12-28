@@ -5,7 +5,8 @@
    [re-frame.core :as re-frame]
    [frontend.db :as db]
    [frontend.query :refer [addr-bar-urls set-addr-bar-urls!]]
-   [frontend.config :as config]))
+   [frontend.config :as config]
+   [frontend.utils.color :as color]))
 
 (re-frame/reg-event-db
  ::initialize-db
@@ -37,13 +38,18 @@
 (re-frame/reg-event-fx
  ::assoc-results
  (fn [{:keys [db]} [_ url data]]
-   {:db (update db :results assoc url data)
-    ::addr-bar-add-url url}))
+   (let [db' (cond-> (update db :results assoc url data)
+               (not (contains? (:url-colors db) url))
+               (assoc-in [:url-colors url] (color/next-color (vals (:url-colors db)))))]
+     {:db db'
+      ::addr-bar-add-url url})))
 
 (re-frame/reg-event-fx
  ::dissoc-results
  (fn [{:keys [db]} [_ urls]]
-   {:db (update db :results #(apply dissoc % urls))
+   {:db (-> db
+            (update :results #(apply dissoc % urls))
+            (update :url-colors #(apply dissoc % urls)))
     ::addr-bar-remove-urls urls}))
 
 ;; Parsing result handler
