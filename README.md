@@ -17,7 +17,7 @@ Some carefully-tested recommendations pages are
 
 gowherene can also plot addresses, not just recommendations! Try:
 
-+ http://international.tiffany.com/jewelry-stores/store-list/singapore
++ https://www.international.tiffany.com/jewelry-stores/store-list/singapore/
 
 ## Prerequisites
 
