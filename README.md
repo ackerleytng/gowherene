@@ -95,7 +95,7 @@ The above should start a server on port 3000.
 With docker, do
 
 ```shell
-docker run --rm --publish 3000:3000 --env PORT=3000 --env GOOGLE_API_TOKEN=<token> --env GOWHERENE_DEBUG=1 -it test
+docker run --rm --publish 3000:3000 --env PORT=3000 --env ONEMAP_EMAIL=<email> --env ONEMAP_PASSWORD=<password> --env GOWHERENE_DEBUG=1 -it test
 ```
 
 To query it,
@@ -123,14 +123,16 @@ In `gowherene`, I am expecting the following environment variables to be in plac
 
 | key                 | value                                                          |
 |---------------------|----------------------------------------------------------------|
-| `:google-api-token` | API token for Google Maps geocoding API                        |
+| `:onemap-email`     | OneMap account email for automatic token renewal               |
+| `:onemap-password`  | OneMap account password for automatic token renewal            |
 | `:port`             | The port to run the server at (defaults to 3000)               |
 | `:gowherene-debug`  | Set to `true` to prevent auto redirecting to HTTPS on port 443 |
 
 For development, I use a `.lein-env` file in the project directory, which looks like
 
 ```
-{:google-api-token "xxx"
+{:onemap-email "you@example.com"
+ :onemap-password "xxx"
  :gowherene-debug true}
 ```
 
