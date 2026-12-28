@@ -29,14 +29,16 @@
                                "https://www.onemap.gov.sg/api/common/elastic/search"
                                opts)]
     (if (not (= 200 status))
-      {:error (str "Onemap geocoding returned " status " for '" address "'") :data nil}
+      {:error (str "OneMap geocoding returned " status " for '" address "': " body) :data nil}
       {:error nil :data (json/read-json body)})))
 
 (defn geocode-onemap
   [address]
   (let [{error :error
-         {:keys [found results]} :data
-         :as output} (raw-geocode-onemap address)]
+         {:keys [found results]} :data} (raw-geocode-onemap address)]
+    (when error
+      (binding [*out* *err*]
+        (println error)))
     (when (and found (pos? found))
       (let [result (get results 0)]
         {:lat (Float/parseFloat (:LATITUDE result))
