@@ -64,10 +64,13 @@
 
 (re-frame/reg-event-db
  ::parse-failure
- (fn [db [_ url {:keys [error data]}]]
-   (-> db
-       (update :loading #(remove #{url} %))
-       (assoc :error-message "Couldn't read your URL :("))))
+ (fn [db [_ url {:keys [failure]}]]
+   (let [msg (if (= failure :timeout)
+               "Request timed out — the server may still be waking up, please try again."
+               "Couldn't read your URL :(")]
+     (-> db
+         (update :loading #(remove #{url} %))
+         (assoc :error-message msg)))))
 
 ;; Url handling in address bar
 
